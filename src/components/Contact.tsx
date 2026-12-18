@@ -20,12 +20,12 @@ export default function Contact() {
     const form = e.currentTarget;
     setSending(true);
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST", headers: { "Content-Type": "application/json" },
+      const res = await fetch("https://formspree.io/f/mgejavkd", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
+      if (!res.ok) throw new Error(data.errors?.[0]?.message ?? "Could not send right now, try again later.");
       form.reset();
       toast.success("Message sent — I'll be in touch soon.");
     } catch (err) {
